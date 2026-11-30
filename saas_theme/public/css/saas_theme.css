@@ -322,26 +322,26 @@
 
 .btn-primary,
 .btn-primary-dark {
-	background-color: #0052FF !important;
-	border-color: #0052FF !important;
+	background-color: var(--btn-primary, #0052FF) !important;
+	border-color: var(--btn-primary, #0052FF) !important;
 	color: #FFFFFF !important;
 	font-weight: 500;
-	box-shadow: 0 1px 2px rgba(0, 82, 255, 0.15);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 	transition: background 0.15s ease, box-shadow 0.15s ease;
 }
 
 .btn-primary:hover,
 .btn-primary-dark:hover {
-	background-color: #0047DB !important;
-	border-color: #0047DB !important;
-	box-shadow: 0 2px 6px rgba(0, 82, 255, 0.2);
+	background-color: var(--ssga-brand-hover, #0047DB) !important;
+	border-color: var(--ssga-brand-hover, #0047DB) !important;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
 .btn-primary:focus,
 .btn-primary:focus-visible,
 .btn-primary-dark:focus,
 .btn-primary-dark:focus-visible {
-	box-shadow: 0 0 0 2px rgba(0, 82, 255, 0.3) !important;
+	box-shadow: 0 0 0 2px rgba(173, 3, 4, 0.3) !important;
 }
 
 .btn-default {
@@ -398,6 +398,77 @@
 	background-color: var(--fg-color) !important;
 }
 
+/* A disabled input (e.g. an Event's "Starts on"/"Ends on" once it's locked
+   for editing) kept the same white background as an editable field but
+   drew its value text in the muted/secondary ink color -- so it read as
+   washed-out and hard to scan rather than clearly "locked". Give it a
+   visibly different, but still legible, tinted background instead, the
+   same language already used for .like-disabled-input. */
+.form-page .form-control:disabled,
+.form-layout .form-control:disabled,
+.modal-dialog .form-control:disabled {
+	background-color: var(--disabled-control-bg) !important;
+	color: var(--ssga-ink) !important;
+	opacity: 1 !important;
+}
+
+/* A Table MultiSelect field's (e.g. "Saint") actual typing box is a nested
+   <input class="input-with-feedback"> inside the .table-multiselect wrapper
+   -- it never gets the plain .form-control class, so the rule above never
+   matched it and it fell back to core Frappe's default input background
+   (--control-bg, themed cream), clashing with every other field's white. */
+.form-page .table-multiselect input.input-with-feedback,
+.form-layout .table-multiselect input.input-with-feedback,
+.modal-dialog .table-multiselect input.input-with-feedback {
+	background-color: var(--fg-color) !important;
+}
+
+/* The MultiSelect's own outer box (.control-input.form-control.table-multiselect)
+   also picks up the ".form-control { height: 38px !important }" rule above,
+   because it carries the plain .form-control class too -- but unlike a normal
+   input it's a flex-wrap container holding one pill per selected value plus
+   the hidden typing input, and that content doesn't fit in a single 38px row
+   once two or more values are selected (or even one value on a narrow field).
+   With overflow:visible and a hard-pinned height, the wrapped second row of
+   pills/typing-input doesn't grow the box -- it just spills out underneath,
+   overlapping (and visually blanking out, since its background is opaque)
+   whatever renders directly below the field, such as its own help text. */
+.form-page .table-multiselect.form-control,
+.form-layout .table-multiselect.form-control,
+.modal-dialog .table-multiselect.form-control {
+	height: auto !important;
+	min-height: 38px !important;
+	padding: 4px 6px !important;
+}
+
+/* List view's quick-filter row (.page-form > .standard-filter-section) was
+   never covered by the .form-page/.form-layout/.modal-dialog scope above,
+   so its inputs render with `border: 0` and a background matching the page
+   (--ssga-surface) — invisible as inputs. */
+.page-form .form-control {
+	height: 30px !important;
+	font-size: 12px !important;
+	padding: 5px 10px !important;
+	border: 1px solid var(--ssga-control-border) !important;
+	background-color: var(--ssga-surface-raised) !important;
+	border-radius: 6px !important;
+}
+
+.page-form .form-control:focus,
+.page-form .form-control:focus-visible {
+	border-color: var(--ssga-brand) !important;
+	box-shadow: 0 0 0 2px rgba(91, 58, 48, 0.15) !important;
+}
+
+.page-form .standard-filter-section {
+	gap: 8px;
+	align-items: center;
+}
+
+.page-form .form-group {
+	margin-bottom: 0 !important;
+}
+
 .form-page textarea.form-control,
 .form-layout textarea.form-control,
 .modal-dialog textarea.form-control {
@@ -425,6 +496,14 @@
 	min-height: 38px !important;
 	padding: 8px 10px !important;
 	border-radius: 4px !important;
+	/* A read-only Link/Data value (e.g. a field inherited from another
+	   document) renders as this unbordered value box, while an editable
+	   field right next to it in the same section renders as a bordered
+	   .form-control -- same box height/padding, but one has a visible edge
+	   and the other doesn't, so the section reads as inconsistent. Give it
+	   the same border language as .form-control so the whole field grid
+	   looks like one coherent form regardless of which fields are editable. */
+	border: 1px solid var(--border-color) !important;
 }
 
 /* ============================================
@@ -453,13 +532,16 @@
 .form-tabs .nav-link.active {
 	color: var(--primary) !important;
 	border-bottom: 2px solid var(--primary) !important;
-	background-color: rgba(0, 82, 255, 0.06) !important;
+	/* Was a hardcoded stale blue (rgba(0,82,255,...)) left over from before
+	   the SSGA brand re-skin, clashing with the rose `--primary` text/border
+	   right next to it. Tint with the brand color itself instead. */
+	background-color: rgba(201, 58, 87, 0.08) !important;
 	font-weight: 600;
 }
 
 .form-tabs .nav-link:hover:not(.active) {
 	color: var(--primary) !important;
-	background-color: rgba(0, 82, 255, 0.03) !important;
+	background-color: rgba(201, 58, 87, 0.04) !important;
 }
 
 /* ============================================
@@ -847,6 +929,34 @@
 	font-weight: 500;
 }
 
+/* --- Dark-rail context override ---
+   In this dual-sidebar layout the form sidebar is NOT a separate light
+   panel -- it's stacked in the SAME .layout-side-section column as the
+   workspace nav rail, which ssga-tokens.css's ".layout-side-section:has(.desk-sidebar)"
+   rule paints dark (despite that rule's own comment claiming to exclude
+   the form sidebar). Every rule above in this section assumes the
+   form-sidebar sits on var(--fg-color) (white) and borrows core's
+   light-theme tokens (--text-muted, --gray-500, --border-color, --ssga-link,
+   etc). Redefine those tokens locally here instead of chasing each
+   consuming selector one by one: several of the "expected" classes this
+   section's own rules target (.form-sidebar-label, .sidebar-meta-details,
+   .form-title-text) don't even exist in this Frappe version's form-sidebar
+   markup -- the real elements (.add-assignment-label, .pill-label,
+   .standard-image, the .sidebar-menu footer text) only read clearly if the
+   shared tokens themselves change, since redeclaring a custom property
+   cascades to every descendant that consumes it, however it's classed. */
+.layout-side-section:has(.desk-sidebar) .form-sidebar {
+	--heading-color: var(--ssga-sidebar-text);
+	--text-color: var(--ssga-sidebar-text);
+	--text-muted: var(--ssga-sidebar-muted);
+	--gray-500: var(--ssga-sidebar-muted);
+	--gray-400: var(--ssga-sidebar-muted);
+	--ssga-link: var(--ssga-sidebar-text);
+	--border-color: rgba(248, 238, 231, 0.16);
+	--fg-color: rgba(255, 255, 255, 0.05);
+	--subtle-fg: rgba(255, 255, 255, 0.08);
+}
+
 /* ============================================
    6. LINKS
    ============================================ */
@@ -1086,12 +1196,19 @@ a:hover {
 
 .body-sidebar .standard-sidebar-item.active-sidebar {
 	background: var(--st-item-active-bg) !important;
-	box-shadow: 0 1px 3px rgba(0, 82, 255, 0.2) !important;
 	border-radius: var(--st-radius) !important;
 }
 
 .body-sidebar .standard-sidebar-item.active-sidebar .item-anchor {
 	color: var(--st-item-active-text) !important;
+}
+
+/* Icon swatch background — clear the inline background-color Frappe sets for
+   custom-colored icons when the row is active, so the icon blends into the
+   active row instead of keeping its own separate swatch box. */
+.body-sidebar .standard-sidebar-item.active-sidebar .sidebar-item-icon,
+.body-sidebar .active-sidebar .sidebar-item-icon {
+	background-color: transparent !important;
 }
 
 .body-sidebar .standard-sidebar-item.active-sidebar .sidebar-item-label {
@@ -1200,11 +1317,41 @@ a:hover {
 
 /* Nested items */
 .sidebar-child-item.nested-container {
-	padding-left: 0;
+	padding-left: 14px;
+	margin-left: 13px;
 }
 
-.indent + .nested-container {
-	margin-left: 12px;
+/* Animate the expand/collapse of a sidebar row's own children instead of
+   core's instant display:none <-> display:block snap (apps/frappe/frappe/
+   public/css/bootstrap.css: .hidden{display:none!important}). Measured live
+   with the Layout Instability API: switching workspaces swaps which row's
+   children are visible, and that row's own .sidebar-item-container jumps
+   from ~44px to ~274px (or back) in a single frame, shoving every sibling
+   row below it the same distance in the same frame -- a real, measured
+   ~0.05 CLS shift, and the "screen jumps before it settles" the user sees.
+   Overriding .hidden here (higher specificity + !important, loaded after
+   bootstrap.css) to animate max-height instead of toggling display keeps
+   the row in layout flow so the height change interpolates smoothly over
+   one frame-synced transition rather than snapping instantly. */
+.sidebar-child-item.nested-container {
+	overflow: hidden;
+	max-height: 2000px;
+	transition: max-height 0.2s ease-in-out;
+}
+
+.sidebar-child-item.nested-container.hidden {
+	display: block !important;
+	max-height: 0 !important;
+	overflow: hidden !important;
+	transition: max-height 0.2s ease-in-out !important;
+}
+
+/* Lucide sidebar icons are stroke-based outline icons; frappe core's .icon
+   rule forces fill/stroke from --icon-fill/--icon-stroke which fills them
+   solid, so override back to the outline look for anything using our sprite. */
+.icon:has(use[href^="#icon-lucide-"]) {
+	fill: none;
+	stroke: currentColor;
 }
 
 /* Divider */
@@ -2547,7 +2694,41 @@ body.st-dual-sidebar .onb-panel {
 
 .widget:hover {
 	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
-	border-color: rgba(0, 82, 255, 0.15) !important;
+	border-color: rgba(173, 3, 4, 0.15) !important;
+}
+
+/* The "..." card/chart menu (.card-actions.dropdown, .chart-actions .dropdown)
+   is a Bootstrap dropdown absolutely positioned inside the widget; on narrow
+   cards it opens past the card's right edge and the base `overflow: hidden`
+   above clips it instead of letting it float over neighboring cards. */
+.widget:has(> .widget-head .dropdown.show),
+.widget:has(.card-actions.dropdown.show),
+.widget:has(.chart-actions .dropdown.show) {
+	overflow: visible !important;
+}
+
+/* Spacer blocks are layout gaps, not cards — strip the generic .widget
+   card chrome so they render as a thin divider line, not an empty box.
+   Frappe core ships its own `.widget.spacer { height: 18px !important }`
+   scoped to `[data-page-route=Workspaces] .codex-editor .codex-editor__redactor
+   .ce-block .ce-block__content .widget.spacer` — that selector's specificity
+   beats a bare `.widget.spacer`, so it has to be matched/repeated here to win. */
+.widget.spacer,
+[data-page-route="Workspaces"] .codex-editor .codex-editor__redactor .ce-block .ce-block__content .widget.spacer {
+	border: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+	height: 1px !important;
+	min-height: 1px !important;
+	margin: 12px 0 !important;
+	background-color: var(--ssga-border, var(--border-color)) !important;
+}
+
+.widget.spacer:hover {
+	box-shadow: none !important;
+	border-color: transparent !important;
 }
 
 /* --- Widget head — subtle bg + bottom border --- */
@@ -2688,8 +2869,16 @@ body.st-dual-sidebar .onb-panel {
 
 .widget.shortcut-widget-box .indicator-pill {
 	font-size: 11px !important;
+	font-weight: 600 !important;
 	border-radius: 4px !important;
 	padding: 2px 8px !important;
+	/* Core colors this per-shortcut (indicator.scss: background: var(--bg-<color>),
+	   color: var(--text-on-<color>)) so the count reads as a status badge. On a
+	   shortcut card that's a stray pale box floating next to the title instead -
+	   there's no status here, just a record count, so flatten it to plain inline
+	   text that blends with the card instead of sitting in its own swatch. */
+	background: transparent !important;
+	color: var(--text-muted) !important;
 }
 
 /* --- Quick list widget --- */
@@ -3049,4 +3238,55 @@ body.st-dual-sidebar .onb-panel {
 [data-theme="dark"] .grid-row-open .form-in-grid .grid-footer-toolbar {
 	background: rgba(255, 255, 255, 0.03) !important;
 	border-color: var(--gray-700) !important;
+}
+
+/* ============================================
+   FORM FOOTER — Comments / Activity timeline
+   ============================================ */
+
+/* Unstyled core Frappe markup here just inherits the browser/bootstrap
+   default: a flat list with no visual separation between comments and
+   plain activity log lines. Give it the same card/border language the
+   rest of the form already uses. */
+.comment-box {
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius-md);
+	background: var(--card-bg);
+	padding: 16px;
+}
+
+.comment-input-header {
+	margin-bottom: 8px;
+}
+
+.timeline-item {
+	padding: 10px 0;
+	border-bottom: 1px solid var(--border-color);
+}
+
+.timeline-item:last-child {
+	border-bottom: none;
+	padding-bottom: 0;
+}
+
+.timeline-item.activity-title {
+	color: var(--text-muted);
+}
+
+.timeline-item .comment-content {
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius-md);
+	background: var(--subtle-fg);
+	padding: 10px 12px;
+}
+
+/* The "Type a reply / comment" box is a Quill editor (.ql-editor) whose
+   default background inherits --control-bg (themed cream) -- the same
+   missing-class pattern as the Saint field, just via a different widget.
+   It sits inside the white .comment-box, so match that instead. Core's own
+   rule (.comment-box .comment-input-container .frappe-control .ql-editor)
+   has higher specificity than a plain ".comment-box .ql-editor", so match
+   that same selector chain to win the cascade. */
+.comment-box .comment-input-container .frappe-control .ql-editor {
+	background-color: var(--fg-color) !important;
 }

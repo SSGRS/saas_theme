@@ -1,0 +1,1095 @@
+/*
+ * SSGA (Shree Swaminarayan Gurukul) design tokens
+ * Source: Gurukul ERP modern-redesign Artifact, design system "ssga" v4
+ * Re-maps saas_theme's existing CSS variable surface onto the SSGA palette
+ * and typography, so every component already styled by saas_theme.css
+ * picks up the new look with no other changes required.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Georgia&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root,
+[data-theme="light"] {
+	/* --- SSGA source tokens: "Midnight Rose Ivory" (Option 13) palette --- */
+	--ssga-surface: #FFF9F2;
+	--ssga-surface-raised: #FFFFFF;
+	--ssga-surface-cream: #FBF6F1;
+	--ssga-border: #EADED8;
+	--ssga-control-border: #D9CBC4;
+	--ssga-ink: #24191C;
+	--ssga-ink-secondary: #6D6264;
+	--ssga-brand: #C93A57;
+	--ssga-brand-hover: #B02E49;
+	--ssga-on-brand: #FFFFFF;
+	--ssga-accent-text: #E7A629;
+	--ssga-link: #2A4D9B;
+	--ssga-saffron: #E7A629;
+	--ssga-on-saffron: #24191C;
+	--ssga-gold: #E7A629;
+	--ssga-gold-text: #7A4F00;
+	--ssga-focus: #C93A57;
+	--ssga-success: #2B6B42;
+	--ssga-success-bg: #E7F3EA;
+	--ssga-warning: #7A4F00;
+	--ssga-warning-bg: #FBF0D9;
+	--ssga-danger: #B42318;
+	--ssga-danger-bg: #FBE4E1;
+	--ssga-info: #2A4D9B;
+	--ssga-info-bg: #E7ECF8;
+	--ssga-font-display: Georgia, "Times New Roman", serif;
+	--ssga-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+	--ssga-radius-md: 8px;
+	--ssga-radius-lg: 8px;
+	--ssga-radius-pill: 8px;
+
+	/* --- Re-map onto saas_theme / Frappe's existing variable surface --- */
+	--primary: var(--ssga-brand);
+	--primary-color: var(--ssga-brand);
+	--brand-color: var(--ssga-brand);
+
+	--gray-50:  var(--ssga-surface);
+	--gray-100: var(--ssga-surface-cream);
+	--gray-200: var(--ssga-border);
+	--gray-300: var(--ssga-control-border);
+	--gray-600: var(--ssga-ink-secondary);
+	--gray-700: var(--ssga-ink-secondary);
+	--gray-800: var(--ssga-ink);
+	--gray-900: var(--ssga-ink);
+
+	--heading-color: var(--ssga-ink);
+	--text-color: var(--ssga-ink);
+	--text-neutral: var(--ssga-ink);
+	--text-dark: var(--ssga-ink);
+	--text-muted: var(--ssga-ink-secondary);
+	--text-light: var(--ssga-ink-secondary);
+
+	--bg-color: var(--ssga-surface);
+	--fg-color: var(--ssga-surface-raised);
+	--card-bg: var(--ssga-surface-raised);
+	--subtle-accent: var(--ssga-surface-cream);
+	--subtle-fg: var(--ssga-surface);
+	--navbar-bg: var(--ssga-surface-raised);
+	--fg-hover-color: var(--ssga-surface-cream);
+	--modal-bg: var(--ssga-surface-raised);
+	--toast-bg: var(--ssga-surface-raised);
+	--popover-bg: var(--ssga-surface-raised);
+	--control-bg: var(--ssga-surface);
+	--control-bg-on-gray: var(--ssga-surface-cream);
+	/* Was wrongly mapped to the border token (--ssga-control-border), which
+	   is meant for hairlines, not text -- that made every disabled/read-only
+	   field value (e.g. a Datetime field's view-mode text) render at
+	   near-invisible contrast against its own background. Use the muted
+	   ink token instead, same as --text-muted, so it still reads as
+	   de-emphasized without being illegible. */
+	--disabled-text-color: var(--ssga-ink-secondary);
+
+	--border-color: var(--ssga-border);
+	--dark-border-color: var(--ssga-control-border);
+	--table-border-color: var(--ssga-border);
+	--border-primary: var(--ssga-ink);
+
+	--border-radius-sm: 6px;
+	--border-radius: var(--ssga-radius-md);
+	--border-radius-md: var(--ssga-radius-md);
+	--border-radius-lg: var(--ssga-radius-lg);
+	--border-radius-xl: var(--ssga-radius-lg);
+
+	--btn-primary: var(--ssga-brand);
+	--btn-default-bg: var(--ssga-surface-raised);
+	--btn-default-hover-bg: var(--ssga-surface-cream);
+	--btn-ghost-hover-bg: var(--ssga-surface-cream);
+
+	--alert-success-bg: var(--ssga-success-bg);
+	--alert-success-text: var(--ssga-success);
+	--alert-warning-bg: var(--ssga-warning-bg);
+	--alert-warning-text: var(--ssga-warning);
+	--alert-danger-bg: var(--ssga-danger-bg);
+	--alert-danger-text: var(--ssga-danger);
+	--alert-info-bg: var(--ssga-info-bg);
+	--alert-info-text: var(--ssga-info);
+
+	/* --- Native workspace sidebar (saas_theme.css's --st-* tokens): with the
+	   icon-only rail removed, this single panel is the only navigation surface,
+	   so its active/hover states need the same SSGA treatment as everything
+	   else instead of saas_theme's original hardcoded blue. --- */
+	--st-item-hover: var(--ssga-surface-cream);
+	--st-item-active-bg: var(--ssga-surface-cream);
+	--st-item-active-text: var(--ssga-brand);
+	--st-text-primary: var(--ssga-ink);
+	--st-text-secondary: var(--ssga-ink-secondary);
+	--st-text-muted: var(--ssga-ink-secondary);
+	--st-kbd-bg: var(--ssga-border);
+	--st-kbd-color: var(--ssga-ink-secondary);
+
+	/* Left nav sidebar panel: saas_theme.css's --st-sidebar-* tokens default
+	   to a plain white bg / cool-gray border, which reads as "no panel at
+	   all" against this theme's warm cream page background — give it its
+	   own cream surface + themed border so it reads as a distinct panel. */
+	--st-sidebar-bg: var(--ssga-surface-cream);
+	--st-sidebar-border: var(--ssga-border);
+	--st-search-bg: var(--ssga-surface-raised);
+	--st-search-border: var(--ssga-control-border);
+}
+
+[data-theme="dark"] {
+	--ssga-surface: #110B16;
+	--ssga-surface-raised: #1B1322;
+	--ssga-surface-cream: #271C2E;
+	--ssga-border: #34283C;
+	--ssga-control-border: #8C7BA0;
+	--ssga-ink: #F7EEDF;
+	--ssga-ink-secondary: #D9CBB4;
+	--ssga-brand: #D23A3F;
+	--ssga-brand-hover: #B31F25;
+	--ssga-accent-text: #FF9A6B;
+	--ssga-link: #8FCBF0;
+	--ssga-saffron: #FF8A1F;
+	--ssga-on-saffron: #1A0E00;
+	--ssga-gold-text: #E8D5A0;
+	--ssga-focus: #7CC4EE;
+	--ssga-success: #5CC8CF;
+	--ssga-success-bg: #0F2A33;
+	--ssga-warning: #E8B04A;
+	--ssga-warning-bg: #33260C;
+	--ssga-danger: #FF9A8C;
+	--ssga-danger-bg: #3A1318;
+	--ssga-info: #9DB8FF;
+	--ssga-info-bg: #1B2347;
+
+	--st-item-hover: var(--ssga-surface-cream);
+	--st-item-active-bg: var(--ssga-surface-cream);
+	--st-item-active-text: var(--ssga-brand);
+	--st-text-primary: var(--ssga-ink);
+	--st-text-secondary: var(--ssga-ink-secondary);
+	--st-text-muted: var(--ssga-ink-secondary);
+	--st-kbd-bg: var(--ssga-border);
+	--st-kbd-color: var(--ssga-ink-secondary);
+
+	--st-sidebar-bg: var(--ssga-surface-cream);
+	--st-sidebar-border: var(--ssga-border);
+	--st-search-bg: var(--ssga-surface-raised);
+	--st-search-border: var(--ssga-control-border);
+}
+
+/* Typography: display face for headings, Jost for interface/body copy */
+body,
+.navbar,
+.btn,
+input,
+select,
+textarea {
+	font-family: var(--ssga-font-sans);
+}
+
+h1, h2, h3, h4,
+.page-title,
+.workspace-header,
+.title-text {
+	font-family: var(--ssga-font-display);
+}
+
+a {
+	color: var(--ssga-link);
+}
+
+.btn-primary {
+	background-color: var(--ssga-brand);
+	border-color: var(--ssga-brand);
+	color: var(--ssga-on-brand);
+}
+.btn-primary:hover {
+	background-color: var(--ssga-brand-hover);
+	border-color: var(--ssga-brand-hover);
+}
+
+/* =========================================================
+   LEFT NAVIGATION SIDEBAR
+   Theme: Midnight Rose Ivory
+   Supports expanded, collapsed and nested navigation
+
+   On this Frappe version the nav panel is
+   `.layout-side-section > .list-sidebar.overlay-sidebar > .desk-sidebar`,
+   and the selected item carries class `.selected` — `.body-sidebar` /
+   `.active-sidebar` / `.active` / `aria-current="page"` never occur in
+   this DOM (confirmed against the live markup and against core's
+   workspace.js, which only ever sets `.selected`), so every `:is(...)`
+   branch below that mentions them is inert, defensive-only dead weight,
+   kept for portability rather than because it currently matches
+   anything. Same for the `[aria-expanded="false"] + .nested-container`
+   rule in section 11: core only ever sets `aria-expanded` on the
+   section-label button (Public/Private), never adjacent to a
+   `.nested-container`/`.sidebar-submenu`, so that selector never fires —
+   the real expand/collapse-by-default behavior (and the chevron
+   symbol-id fix for core's hardcoded, non-existent "#small-up" icon ref)
+   lives entirely in saas_theme.js's collapse_sidebar_children(), which
+   this file does not replace.
+   Panel is a dark rose/frosted-glass rail (a deliberate departure from
+   the warm --ssga-* ivory tokens used by the content panel, so colors
+   are literal here via the --ssga-sidebar-* tokens below) with a
+   frosted blur so the page's dark base (see `body::before` further
+   down) softly shows through — `backdrop-filter` has nothing to blur
+   without that dark layer, which is why it must stay. ========================================================= */
+
+:root {
+	--ssga-sidebar-bg-start: rgba(37, 22, 27, 0.96);
+	--ssga-sidebar-bg-end: rgba(26, 15, 19, 0.98);
+	--ssga-sidebar-text: #F8EEE7;
+	--ssga-sidebar-muted: #CBBDBF;
+	--ssga-sidebar-arrow: #FFFFFF;
+	--ssga-sidebar-active: #C93A57;
+	--ssga-sidebar-active-hover: #B52D49;
+	--ssga-sidebar-active-text: #FFFFFF;
+	--ssga-sidebar-hover: rgba(201, 58, 87, 0.16);
+	--ssga-sidebar-indicator: #E7A629;
+	--ssga-sidebar-radius: 8px;
+}
+
+
+/* =========================================================
+   1. SIDEBAR CONTAINER
+   Excludes the right-hand form sidebar
+   ========================================================= */
+
+.layout-side-section:has(.desk-sidebar),
+.body-sidebar {
+	background: linear-gradient(
+		165deg,
+		var(--ssga-sidebar-bg-start),
+		var(--ssga-sidebar-bg-end)
+	) !important;
+
+	backdrop-filter: blur(22px) saturate(140%);
+	-webkit-backdrop-filter: blur(22px) saturate(140%);
+
+	border: 1px solid rgba(248, 238, 231, 0.12);
+	border-right: none;
+	border-radius: var(--ssga-sidebar-radius);
+
+	box-shadow:
+		2px 0 20px rgba(26, 15, 19, 0.35),
+		inset 0 1px 0 rgba(248, 238, 231, 0.06);
+
+	margin: 8px 8px 8px 0;
+	overflow: hidden;
+}
+
+
+/* =========================================================
+   2. SIDEBAR SECTION HEADINGS
+   ========================================================= */
+
+:is(.desk-sidebar, .body-sidebar)
+.standard-sidebar-label .section-title {
+	color: var(--ssga-sidebar-muted) !important;
+}
+
+:is(.desk-sidebar, .body-sidebar)
+.standard-sidebar-label svg {
+	color: var(--ssga-sidebar-muted) !important;
+	fill: var(--ssga-sidebar-muted) !important;
+}
+
+
+/* =========================================================
+   3. STANDARD NAVIGATION ITEMS
+   ========================================================= */
+
+:is(.desk-sidebar, .body-sidebar)
+.standard-sidebar-item {
+	position: relative;
+	border-radius: var(--ssga-sidebar-radius) !important;
+	min-height: 44px;
+	background: transparent !important;
+	transition:
+		background-color 0.18s ease,
+		color 0.18s ease,
+		box-shadow 0.18s ease;
+}
+
+/* Prevent default white backgrounds on inner links */
+
+:is(.desk-sidebar, .body-sidebar)
+.standard-sidebar-item > a {
+	background: transparent !important;
+	background-image: none !important;
+	border-radius: inherit;
+	box-shadow: none !important;
+}
+
+
+/* =========================================================
+   4. NAVIGATION LABELS
+   ========================================================= */
+
+:is(.desk-sidebar, .body-sidebar)
+.sidebar-item-label {
+	color: var(--ssga-sidebar-text) !important;
+}
+
+
+/* =========================================================
+   5. STANDARD NAVIGATION ICONS
+   ========================================================= */
+
+:is(.desk-sidebar, .body-sidebar)
+.sidebar-item-icon svg {
+	color: var(--ssga-sidebar-text) !important;
+	fill: var(--ssga-sidebar-text) !important;
+	opacity: 0.85;
+}
+
+/* Stroke-based Lucide icons */
+
+:is(.desk-sidebar, .body-sidebar)
+.sidebar-item-icon svg:has(
+	use[href^="#icon-lucide-"],
+	use[xlink\:href^="#icon-lucide-"]
+) {
+	fill: none !important;
+	stroke: var(--ssga-sidebar-text) !important;
+	stroke-width: 2 !important;
+	color: var(--ssga-sidebar-text) !important;
+	opacity: 0.85;
+}
+
+
+/* =========================================================
+   6. ALL DROPDOWN AND SUBMENU ARROWS
+   White in expanded and collapsed navigation (every row, not just
+   selected — a deliberate change from this file's previous version,
+   which kept unselected chevrons at the dimmer --ssga-sidebar-text
+   ivory and reserved pure white for the selected row only).
+   ========================================================= */
+
+:is(.desk-sidebar, .body-sidebar) :is(
+	.drop-icon,
+	.dropdown-icon,
+	.collapse-icon,
+	.expand-icon,
+	.chevron-icon,
+	.sidebar-toggle-icon
+) {
+	color: var(--ssga-sidebar-arrow) !important;
+	opacity: 1 !important;
+}
+
+/* Filled SVG arrows */
+
+:is(.desk-sidebar, .body-sidebar) :is(
+	.drop-icon,
+	.dropdown-icon,
+	.collapse-icon,
+	.expand-icon,
+	.chevron-icon,
+	.sidebar-toggle-icon
+) svg {
+	color: #FFFFFF !important;
+	fill: #FFFFFF !important;
+	opacity: 1 !important;
+}
+
+/* SVG sprite references */
+
+:is(.desk-sidebar, .body-sidebar) :is(
+	.drop-icon,
+	.dropdown-icon,
+	.collapse-icon,
+	.expand-icon,
+	.chevron-icon,
+	.sidebar-toggle-icon
+) svg use {
+	color: #FFFFFF !important;
+	opacity: 1 !important;
+}
+
+/* Stroke-based dropdown arrows */
+
+:is(.desk-sidebar, .body-sidebar) :is(
+	.drop-icon,
+	.dropdown-icon,
+	.collapse-icon,
+	.expand-icon,
+	.chevron-icon,
+	.sidebar-toggle-icon
+) svg:has(
+	use[href^="#icon-lucide-"],
+	use[xlink\:href^="#icon-lucide-"]
+) {
+	fill: none !important;
+	stroke: #FFFFFF !important;
+	stroke-width: 2 !important;
+	color: #FFFFFF !important;
+	opacity: 1 !important;
+}
+
+/* Prevent filled Lucide chevrons */
+
+:is(.desk-sidebar, .body-sidebar) :is(
+	.drop-icon,
+	.dropdown-icon,
+	.collapse-icon,
+	.expand-icon,
+	.chevron-icon,
+	.sidebar-toggle-icon
+) svg:has(
+	use[href^="#icon-lucide-"],
+	use[xlink\:href^="#icon-lucide-"]
+) use {
+	fill: none !important;
+	stroke: #FFFFFF !important;
+}
+
+/* Direct SVG stroke elements */
+
+:is(.desk-sidebar, .body-sidebar) :is(
+	.drop-icon,
+	.dropdown-icon,
+	.collapse-icon,
+	.expand-icon,
+	.chevron-icon,
+	.sidebar-toggle-icon
+) svg [stroke]:not([stroke="none"]) {
+	stroke: #FFFFFF !important;
+}
+
+/* Preserve unfilled arrow paths */
+
+:is(.desk-sidebar, .body-sidebar) :is(
+	.drop-icon,
+	.dropdown-icon,
+	.collapse-icon,
+	.expand-icon,
+	.chevron-icon
+) svg [fill="none"] {
+	fill: none !important;
+}
+
+
+/* =========================================================
+   7. MAIN SIDEBAR EXPAND / COLLAPSE BUTTON
+   ========================================================= */
+
+.sg-desk-toggle {
+	color: #FFFFFF !important;
+	opacity: 1 !important;
+}
+
+.sg-desk-toggle svg,
+.sg-desk-toggle svg use {
+	color: #FFFFFF !important;
+	opacity: 1 !important;
+}
+
+.sg-desk-toggle svg:not([fill="none"]) {
+	fill: #FFFFFF !important;
+}
+
+.sg-desk-toggle svg[fill="none"],
+.sg-desk-toggle svg:has(
+	use[href^="#icon-lucide-"],
+	use[xlink\:href^="#icon-lucide-"]
+) {
+	fill: none !important;
+	stroke: #FFFFFF !important;
+	stroke-width: 2 !important;
+}
+
+.sg-desk-toggle svg [stroke]:not([stroke="none"]) {
+	stroke: #FFFFFF !important;
+}
+
+.sg-desk-toggle:hover {
+	background: var(--ssga-sidebar-hover) !important;
+}
+
+
+/* =========================================================
+   8. NAVIGATION HOVER STATE
+   Excludes selected navigation items
+   ========================================================= */
+
+:is(.desk-sidebar, .body-sidebar)
+.standard-sidebar-item:not(.selected):not(.active-sidebar):not(.active):not(:has(> a[aria-current="page"])):hover {
+	background: var(--ssga-sidebar-hover) !important;
+}
+
+:is(.desk-sidebar, .body-sidebar)
+.standard-sidebar-item:not(.selected):not(.active-sidebar):not(.active):hover
+.sidebar-item-label {
+	color: #FFFFFF !important;
+}
+
+
+/* =========================================================
+   9. SELECTED NAVIGATION ITEM
+   Overrides the default white background
+   ========================================================= */
+
+:is(.desk-sidebar, .body-sidebar)
+.standard-sidebar-item:is(
+	.selected,
+	.active-sidebar,
+	.active,
+	:has(> a[aria-current="page"])
+) {
+	position: relative;
+
+	background: var(--ssga-sidebar-active) !important;
+	background-color: var(--ssga-sidebar-active) !important;
+	background-image: none !important;
+
+	color: var(--ssga-sidebar-active-text) !important;
+	border-radius: var(--ssga-sidebar-radius) !important;
+
+	box-shadow:
+		0 6px 18px rgba(201, 58, 87, 0.35) !important;
+}
+
+/* Remove white background from selected inner links */
+
+:is(.desk-sidebar, .body-sidebar)
+.standard-sidebar-item:is(
+	.selected,
+	.active-sidebar,
+	.active,
+	:has(> a[aria-current="page"])
+) > a {
+	background: transparent !important;
+	background-color: transparent !important;
+	background-image: none !important;
+	color: #FFFFFF !important;
+	box-shadow: none !important;
+}
+
+/* Selected navigation hover */
+
+:is(.desk-sidebar, .body-sidebar)
+.standard-sidebar-item:is(
+	.selected,
+	.active-sidebar,
+	.active,
+	:has(> a[aria-current="page"])
+):hover {
+	background: var(--ssga-sidebar-active-hover) !important;
+}
+
+/* Selected navigation label */
+
+:is(.desk-sidebar, .body-sidebar)
+.standard-sidebar-item:is(
+	.selected,
+	.active-sidebar,
+	.active,
+	:has(> a[aria-current="page"])
+) .sidebar-item-label {
+	color: #FFFFFF !important;
+	font-weight: 600 !important;
+}
+
+/* Selected navigation icon */
+
+:is(.desk-sidebar, .body-sidebar)
+.standard-sidebar-item:is(
+	.selected,
+	.active-sidebar,
+	.active,
+	:has(> a[aria-current="page"])
+) .sidebar-item-icon svg {
+	color: #FFFFFF !important;
+	fill: #FFFFFF !important;
+	opacity: 1 !important;
+}
+
+/* Selected Lucide navigation icon */
+
+:is(.desk-sidebar, .body-sidebar)
+.standard-sidebar-item:is(
+	.selected,
+	.active-sidebar,
+	.active,
+	:has(> a[aria-current="page"])
+) .sidebar-item-icon svg:has(
+	use[href^="#icon-lucide-"],
+	use[xlink\:href^="#icon-lucide-"]
+) {
+	fill: none !important;
+	stroke: #FFFFFF !important;
+	stroke-width: 2 !important;
+	color: #FFFFFF !important;
+	opacity: 1 !important;
+}
+
+
+/* =========================================================
+   10. SELECTED ITEM GOLD INDICATOR
+   ========================================================= */
+
+:is(.desk-sidebar, .body-sidebar)
+.standard-sidebar-item:is(
+	.selected,
+	.active-sidebar,
+	.active,
+	:has(> a[aria-current="page"])
+)::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 6px;
+	bottom: 6px;
+	width: 3px;
+	border-radius: 0 3px 3px 0;
+	background: var(--ssga-sidebar-indicator);
+	pointer-events: none;
+	z-index: 2;
+}
+
+
+/* =========================================================
+   11. NESTED NAVIGATION
+   Retain native Frappe expansion behaviour (actual show/hide is driven
+   by saas_theme.js, not CSS — see the file-level comment above)
+   ========================================================= */
+
+:is(.desk-sidebar, .body-sidebar) :is(
+	.nested-container,
+	.sidebar-child-item,
+	.sidebar-submenu
+) {
+	background: transparent !important;
+}
+
+:is(.desk-sidebar, .body-sidebar) :is(
+	.nested-container,
+	.sidebar-child-item,
+	.sidebar-submenu
+) .sidebar-item-label {
+	color: var(--ssga-sidebar-text) !important;
+}
+
+/* Nested dropdown arrows */
+
+:is(.desk-sidebar, .body-sidebar) :is(
+	.nested-container,
+	.sidebar-child-item,
+	.sidebar-submenu
+) .drop-icon {
+	color: #FFFFFF !important;
+	opacity: 1 !important;
+}
+
+/* Respect explicitly collapsed submenu state */
+
+:is(.desk-sidebar, .body-sidebar)
+[aria-expanded="false"] + :is(
+	.nested-container,
+	.sidebar-submenu
+) {
+	display: none;
+}
+
+
+/* =========================================================
+   12. LIST VIEW FILTERS
+   ========================================================= */
+
+.layout-side-section:has(.desk-sidebar) .sidebar-label,
+.layout-side-section:has(.desk-sidebar)
+.sidebar-section > .sidebar-label,
+.layout-side-section:has(.desk-sidebar)
+.list-group-by-fields .ellipsis {
+	color: var(--ssga-sidebar-muted) !important;
+}
+
+.layout-side-section:has(.desk-sidebar)
+.list-sidebar-button {
+	background: #FFF9F2 !important;
+	border-color: #EADED8 !important;
+	color: #24191C !important;
+}
+
+.layout-side-section:has(.desk-sidebar)
+.list-sidebar-button:hover {
+	background: #F8EEE7 !important;
+}
+
+/* "Edit Filters" (.add-group-by) and "Show Tags" (.list-tag-preview) are
+   plain core Frappe <a> tags with no theme class of their own, so they
+   render in core's default link blue against the dark side panel. Scoped
+   to `.layout-side-section:has(.desk-sidebar)` like the rest of this
+   section, so only the side panel's own filter/tag actions are affected —
+   not links in the main content area. */
+.layout-side-section:has(.desk-sidebar) .sidebar-action a {
+	color: var(--ssga-sidebar-text) !important;
+	text-decoration: underline !important;
+}
+
+.layout-side-section:has(.desk-sidebar) .sidebar-action a:hover {
+	color: #FFFFFF !important;
+}
+
+
+/* =========================================================
+   13. KEYBOARD ACCESSIBILITY
+   ========================================================= */
+
+:is(.desk-sidebar, .body-sidebar)
+.standard-sidebar-item:focus-visible,
+:is(.desk-sidebar, .body-sidebar)
+.standard-sidebar-item > a:focus-visible,
+.sg-desk-toggle:focus-visible {
+	outline: 2px solid var(--ssga-sidebar-indicator);
+	outline-offset: 2px;
+}
+
+/* The glass rail above only reads as dark rose glass if there is actually
+   dark content behind it to blur. Painting the gradient directly on
+   `html`/`body` with `background-attachment: fixed` LOOKS correct in
+   getComputedStyle (full ancestor chain from the sidebar up to body is
+   transparent, and body's own background IS this gradient), but it still
+   rendered as flat washed-out gray-mauve, not blurred dark glass. Root
+   cause: `background-attachment: fixed` on the document root is
+   special-cased by browser engines into a separate "canvas root layer"
+   outside the normal compositing stack — `backdrop-filter` can only
+   sample normal painted layers, so it was blurring nothing (sampling as
+   transparent, which composites to the surrounding gray-mauve midtone).
+   Fix: paint the gradient on an explicit fixed-position element instead
+   of the document background, so it's a normal layer the sidebar's
+   backdrop-filter can actually see. */
+html,
+body {
+	background: #1A0F13;
+}
+
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	background: radial-gradient(circle at 6% 14%, rgba(201, 58, 87, 0.45) 0, transparent 36%),
+		radial-gradient(circle at 14% 88%, rgba(231, 166, 41, 0.30) 0, transparent 40%),
+		radial-gradient(circle at 60% 50%, rgba(201, 58, 87, 0.10) 0, transparent 40%),
+		#1A0F13;
+	pointer-events: none;
+}
+
+.main-section,
+.layout-main-section-wrapper,
+.desktop-wrapper .desktop-container {
+	background: var(--ssga-surface);
+	border-radius: 8px 0 0 8px;
+}
+
+/* `.content.page-container` (core Frappe) is the ancestor that sits directly
+   behind the glass sidebar and paints opaque ivory there via `--bg-color` —
+   that's what the sidebar's backdrop-filter was actually blurring, not the
+   dark `html, body` gradient two layers further back. Its own header
+   (`.page-head`) and content area (`.main-section`) already supply their
+   own opaque ivory backgrounds independently, so this can go transparent
+   without losing any visible surface. */
+.content.page-container {
+	background: transparent;
+}
+
+/* ===== Dual-sidebar layout fix: prevent flex-wrap from pushing content
+   off-screen on narrower windows =====
+   `.row.layout-main` is a Bootstrap `.row` (display:flex; flex-wrap:wrap by
+   default). Below the `lg` breakpoint, Frappe's own `.layout-side-section`
+   (col-lg-2) still reserves its full-width flex-basis even though its
+   content collapses into an off-canvas overlay — so the row has no room
+   left on that line for `.layout-main-section-wrapper`, which wraps onto a
+   new line below the rail's full-height (100vh) box. Since the rail is a
+   sticky, full-height flex sibling, that "new line" starts ~rail-height
+   pixels down, making the real page content look blank until scrolled. */
+body.st-dual-sidebar .row.layout-main {
+	flex-wrap: nowrap !important;
+}
+
+body.st-dual-sidebar .st-workspace-rail {
+	flex: 0 0 auto !important;
+}
+
+body.st-dual-sidebar .layout-side-section,
+body.st-dual-sidebar .layout-main-section-wrapper {
+	min-width: 0;
+	flex-shrink: 1;
+}
+
+/* Below the rail's own mobile breakpoint, nothing is reserving its width
+   any more, so let the row wrap again (native mobile sidebar behavior). */
+@media (max-width: 576px) {
+	body.st-dual-sidebar .row.layout-main {
+		flex-wrap: wrap !important;
+	}
+}
+
+/* Below 991px, Frappe's own `.overlay-sidebar` (the sidebar's actual
+   content) switches to `position: fixed` and slides in as an off-canvas
+   drawer — but its wrapping `.layout-side-section` box doesn't collapse
+   to match, so it keeps reserving ~40-60% of the row's width for nothing,
+   squeezing `.layout-main-section-wrapper` down to a sliver (this is what
+   makes the panel widths look inconsistent between pages: the reserved
+   width varies with each page's unrelated content). Zero it out so the
+   rail + real content share the full row, while the drawer itself (being
+   fixed-position) renders correctly regardless of its parent's width. */
+@media (max-width: 991px) {
+	body.st-dual-sidebar .layout-side-section {
+		width: 0 !important;
+		min-width: 0 !important;
+		padding: 0 !important;
+		overflow: visible !important;
+	}
+}
+
+/* ===== Wider side panel on laptop-size screens =====
+`.layout-side-section` is Bootstrap's `col-lg-2` — a 16.66% flex-basis.
+On a 27"+ monitor that's plenty of pixels, but on common laptop widths
+(992px-1440px) it collapses to ~220-240px, too tight for the nested
+workspace tree's labels. Give it a fixed, wider width in just that range;
+`.layout-main-section-wrapper` is a plain Bootstrap `.col` (flex-grow:1,
+flex-basis:0), so it automatically yields the extra space with no sibling
+rule needed. */
+@media (min-width: 992px) and (max-width: 1440px) {
+	.layout-side-section {
+		flex: 0 0 280px !important;
+		max-width: 280px !important;
+	}
+}
+
+/* ===== Edge-to-edge page width =====
+Core Frappe's `body.full-width .container` rule (desk.bundle.css) sets
+`width: 90%` above the 768px breakpoint, not a literal 100% despite the
+class name — that 10% is split as a fluid gutter on both sides of the
+navbar, page header, and page body, growing wider the bigger the screen
+gets. Make it genuinely full width; `max-width: 100%` from the same core
+rule is already fine and needs no change. */
+body.full-width .container {
+	width: 100% !important;
+}
+
+/* ============================================
+   "Midnight Rose Ivory" (Option 13) redesign —
+   top bar, cards, status pills, avatars, tables.
+   ============================================ */
+
+/* Top bar: frosted ivory over the dark rail/page, per the design brief. */
+.navbar {
+	height: 68px;
+	background: rgba(255, 255, 255, 0.92);
+	backdrop-filter: blur(14px);
+	-webkit-backdrop-filter: blur(14px);
+	border-bottom: 1px solid #EADED8;
+}
+
+.search-bar .awesomplete input,
+#navbar-search {
+	background: #FFF9F2 !important;
+	border: 1px solid #EADED8 !important;
+	border-radius: 8px !important;
+}
+
+/* Core Frappe draws a bare "|" divider between the bell and the Help/
+   user cluster — it's a leftover from the stock navbar, not part of this
+   redesign's clean icon-box row, so it gets hidden outright. */
+.navbar .vertical-bar {
+	display: none !important;
+}
+
+.navbar .dropdown-help .btn-reset.nav-link,
+.navbar .dropdown-notifications .btn-reset.nav-link,
+.navbar .dropdown-navbar-user .btn-reset.nav-link {
+	width: 42px;
+	height: 42px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #FFFFFF !important;
+	border: 1px solid #D9CBC4 !important;
+	border-radius: 8px !important;
+	box-shadow: 0 1px 2px rgba(36, 25, 28, 0.08) !important;
+}
+
+/* "Help" is plain text + a chevron, not an icon glyph like its neighbors —
+   against the frosted-ivory navbar, the spec's #EADED8 hairline border is
+   too close in value to read as a button at all. Give it a visibly darker
+   border/shadow so the three top-right controls read as one consistent
+   row instead of two boxes and a floating label. */
+.navbar .dropdown-help .btn-reset.nav-link {
+	padding: 0 12px;
+	width: auto;
+	min-width: 42px;
+	gap: 4px;
+}
+
+.navbar .dropdown-help .btn-reset.nav-link span {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	white-space: nowrap;
+}
+
+/* These spans wrap the bell *icon* (seen vs. unseen swaps the SVG), not a
+   badge — painting `background-color` on them fills the whole icon glyph
+   box solid red. The brief's badge is a small 8px dot, so render it as a
+   dot via ::after instead of recoloring the icon's own box. */
+.navbar .dropdown-notifications .notifications-seen,
+.navbar .dropdown-notifications .notifications-unseen {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.navbar .dropdown-notifications .notifications-unseen::after {
+	content: "";
+	position: absolute;
+	top: -3px;
+	right: -3px;
+	width: 8px;
+	height: 8px;
+	border-radius: 999px;
+	background: var(--ssga-brand);
+	box-shadow: 0 0 0 2px #FFFFFF;
+}
+
+/* Cards: hairline border + a single, almost-absent shadow (not the large,
+   soft shadow other SSGA surfaces use), per the brief's "shadows are
+   almost absent" rule. */
+.frappe-card,
+.frappe-control .frappe-card,
+.widget {
+	border-radius: 8px !important;
+	border-color: var(--ssga-border) !important;
+	box-shadow: 0 1px 2px rgba(36, 25, 28, 0.05) !important;
+}
+
+/* Filter / status pills and chips: 8px corners everywhere, not fully
+   rounded — the one deliberate departure from the Option 13 mockup. */
+.indicator-pill,
+.indicator-pill-round,
+.filter-chart,
+.time-interval-filter,
+.timespan-filter,
+.quick-list-widget-box .quick-list-item,
+.links-widget-box .link-item,
+.shortcut-widget-box,
+.standard-filter-section .form-control {
+	border-radius: 8px !important;
+}
+
+/* Filter (Filter / clear-X) and Sort (direction / field) are each a
+   `.btn-group` of two buttons meant to read as ONE segmented control —
+   rounding every button's all four corners (the old blanket 8px rule)
+   made each half look like its own separate pill instead. Round only the
+   group's outer corners and let adjoining buttons share one border. */
+.filter-selector .btn-group .btn,
+.sort-selector .btn-group .btn {
+	border-radius: 0 !important;
+}
+
+.filter-selector .btn-group .btn:first-child,
+.sort-selector .btn-group .btn:first-child {
+	border-top-left-radius: 8px !important;
+	border-bottom-left-radius: 8px !important;
+}
+
+.filter-selector .btn-group .btn:last-child,
+.sort-selector .btn-group .btn:last-child {
+	border-top-right-radius: 8px !important;
+	border-bottom-right-radius: 8px !important;
+}
+
+.filter-selector .btn-group .btn + .btn,
+.sort-selector .btn-group .btn + .btn {
+	border-left: none !important;
+	margin-left: -1px;
+}
+
+/* Page-header action row: only the primary action (Add Member / Perform
+   Actions dropdown) should carry the brand pink. Icon-only utility
+   buttons (refresh, overflow "...") must never pick up the primary
+   color in any state. */
+.page-actions .btn:not(.btn-primary) {
+	background: #FFF9F2 !important;
+	border-color: #EADED8 !important;
+	color: #24191C !important;
+}
+
+/* Status colors (table/list status pills): word + colored dot, not color
+   alone, per the brief's accessibility note. Frappe's own indicator
+   classes carry the dot/word pairing already; only the color is remapped
+   here to the Midnight Rose status set.
+   Pill background and text must NOT be the same value (that made every
+   pill render as a solid color block with invisible text) - background
+   uses the light -bg tint, text keeps the saturated status color, so the
+   word and dot stay legible against the pill. The plain .indicator (just
+   a dot, no pill background) keeps its saturated color for the dot/text. */
+.indicator.red {
+	color: #B42318 !important;
+}
+.indicator-pill.red, .indicator-pill-round.red {
+	background-color: #FBE4E1 !important;
+	color: #B42318 !important;
+}
+.indicator.orange, .indicator.yellow {
+	color: #7A4F00 !important;
+}
+.indicator-pill.orange, .indicator-pill.yellow,
+.indicator-pill-round.orange, .indicator-pill-round.yellow {
+	background-color: #FBF0D9 !important;
+	color: #7A4F00 !important;
+}
+.indicator.blue {
+	color: #2A4D9B !important;
+}
+.indicator-pill.blue, .indicator-pill-round.blue {
+	background-color: #E7ECF8 !important;
+	color: #2A4D9B !important;
+}
+.indicator.green {
+	color: #2B6B42 !important;
+}
+.indicator-pill.green, .indicator-pill-round.green {
+	background-color: #E7F3EA !important;
+	color: #2B6B42 !important;
+}
+
+/* Avatars: rose-on-ivory initials, matching the Option 13 table styling. */
+.avatar .avatar-frame,
+.avatar-frame {
+	background-color: #F8EEE7 !important;
+	color: #C93A57 !important;
+	font-weight: 600;
+}
+
+/* Table header row: cream, not plain white. */
+.list-row-head,
+.list-row-col.list-header-subject,
+thead tr {
+	background-color: #FBF6F1 !important;
+}
+
+/* Thin, 6px-tall progress bars colored by status, per the brief. */
+.progress {
+	height: 6px !important;
+	border-radius: 999px;
+	background-color: #EADED8;
+}
+.progress .progress-bar {
+	border-radius: 999px;
+}
+.progress .progress-bar.bg-success { background-color: #2B6B42 !important; }
+.progress .progress-bar.bg-warning { background-color: #7A4F00 !important; }
+.progress .progress-bar.bg-info { background-color: #2A4D9B !important; }
+.progress .progress-bar.bg-danger { background-color: #B42318 !important; }
+
+/* Ghost "Open"-style secondary buttons. */
+.btn-default {
+	border: 1px solid #D9CBC4;
+}
+
+/* Page title: serif treatment to match the Option 13 reference. */
+.page-title .title-text,
+.page-head .page-title h3 {
+	font-family: var(--ssga-font-display);
+	font-weight: 700;
+}
