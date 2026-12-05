@@ -297,6 +297,14 @@ a {
 :is(.desk-sidebar, .body-sidebar)
 .standard-sidebar-item {
 	position: relative;
+	/* Core's compiled bundle sets overflow:hidden on this same element
+	   (for .item-anchor's own text truncation, not this one). Combined
+	   with our position:relative above, that made this row the clipping
+	   containing block for its own absolutely-positioned .dropdown-list
+	   (Edit/Duplicate/Hide/Delete menu), chopping it to a sliver. Text
+	   truncation lives on the inner .item-anchor (overflow:hidden there),
+	   so it's safe to free this row up. */
+	overflow: visible;
 	border-radius: var(--ssga-sidebar-radius) !important;
 	min-height: 44px;
 	background: transparent !important;
@@ -937,6 +945,15 @@ body.full-width .container {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
+}
+
+/* Core hides this by default and only reveals it via JS when there are
+   unseen notifications (frappe notification.scss). Forcing display above
+   broke that toggle and rendered both bell variants at once ("doubled"
+   icon) — restore the default-hidden state here (same specificity, later
+   in the cascade wins the tie). */
+.navbar .dropdown-notifications .notifications-unseen {
+	display: none;
 }
 
 .navbar .dropdown-notifications .notifications-unseen::after {

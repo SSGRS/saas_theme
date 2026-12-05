@@ -510,38 +510,49 @@
    5b. FORM TABS — Primary active state
    ============================================ */
 
+.form-tabs {
+	padding: 10px 16px !important;
+}
+
 .form-tabs .nav-tabs {
-	padding: 0 16px;
-	gap: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	padding: 4px;
+	margin: 0;
+	background: var(--ssga-surface-cream);
+	border-bottom: none !important;
+	border-radius: 10px;
 }
 
 .form-tabs .nav-item {
-	margin-right: 4px !important;
-	margin-left: 0 !important;
+	margin: 0 !important;
 }
 
 .form-tabs .nav-link {
 	border: none !important;
-	border-bottom: 2px solid transparent !important;
-	border-radius: 4px 4px 0 0 !important;
-	padding: 8px 10px !important;
+	border-radius: 7px !important;
+	padding: 7px 14px !important;
 	margin: 0 !important;
-	transition: all 0.15s ease;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--ssga-ink-secondary) !important;
+	transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .form-tabs .nav-link.active {
-	color: var(--primary) !important;
-	border-bottom: 2px solid var(--primary) !important;
-	/* Was a hardcoded stale blue (rgba(0,82,255,...)) left over from before
-	   the SSGA brand re-skin, clashing with the rose `--primary` text/border
-	   right next to it. Tint with the brand color itself instead. */
-	background-color: rgba(201, 58, 87, 0.08) !important;
+	/* Filled pill instead of an underline, so the active section reads as
+	   a single selected segment in the pill bar rather than a plain link
+	   with a colored rule under it. */
+	color: var(--ssga-on-brand) !important;
+	background-color: var(--ssga-brand) !important;
+	box-shadow: 0 1px 2px rgba(36, 25, 28, 0.15);
 	font-weight: 600;
 }
 
 .form-tabs .nav-link:hover:not(.active) {
-	color: var(--primary) !important;
-	background-color: rgba(201, 58, 87, 0.04) !important;
+	color: var(--ssga-ink) !important;
+	background-color: rgba(36, 25, 28, 0.06) !important;
 }
 
 /* ============================================
