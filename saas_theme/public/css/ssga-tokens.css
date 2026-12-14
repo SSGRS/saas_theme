@@ -1081,7 +1081,7 @@ body.full-width .container {
 /* Table header row: cream, not plain white. */
 .list-row-head,
 .list-row-col.list-header-subject,
-thead tr {
+thead tr:not([style*="background"]) {
 	background-color: #FBF6F1 !important;
 }
 
