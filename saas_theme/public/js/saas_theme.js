@@ -147,6 +147,13 @@ saas_theme.sidebar = {
 	// always starts fully collapsed" fix below — see its own comment in
 	// collapse_sidebar_children().
 	_was_at_root_entry: false,
+	// item-names of top-level entries (e.g. "PR") whose submenu the user has
+	// collapsed, either by clicking the entry again while already on its page
+	// or via its own chevron. collapse_sidebar_children() otherwise always
+	// reveals the active workspace's direct children, which made a top-level
+	// submenu impossible to close. Cleared whenever the active root changes or
+	// the user arrives at the root entry afresh, so every arrival starts open.
+	_collapsed_roots: new Set(),
 
 	get_current_root_name($section) {
 		const $selected = $section.find(".sidebar-item-container .selected").first();
@@ -480,6 +487,7 @@ saas_theme.sidebar = {
 		const current_root = this.get_current_root_name($section);
 		if (current_root && current_root !== this._last_manual_root) {
 			this._manually_opened.clear();
+			this._collapsed_roots.clear();
 			this._last_manual_root = current_root;
 		}
 
@@ -725,22 +733,29 @@ saas_theme.sidebar = {
 			const is_root_entry_selected = $own_container.is($root);
 			if (is_root_entry_selected && !this._was_at_root_entry) {
 				this._manually_opened.clear();
+				this._collapsed_roots.clear();
 			}
 			this._was_at_root_entry = is_root_entry_selected;
 
 			// Always reveal the active workspace's own direct children list —
 			// that's baseline navigation (PR -> Dashboard/Members/Events/...),
 			// not a "sub" branch, even when core itself unhid nothing because
-			// the selected page IS the top-level entry.
-			$root.children(".sidebar-child-item.nested-container").removeClass("hidden");
+			// the selected page IS the top-level entry. Unless the user has
+			// collapsed that entry (see _collapsed_roots): then keep the whole
+			// branch shut, ancestor chain included.
+			if (!this._collapsed_roots.has($root.attr("item-name"))) {
+				$root.children(".sidebar-child-item.nested-container").removeClass("hidden");
 
-			// Reveal the exact ancestor chain down to the true selected leaf,
-			// for pages nested deeper than one level (e.g. an item under
-			// Settings, under PR) — everything else stays collapsed.
-			let $container = $selected.closest(".sidebar-child-item.nested-container");
-			while ($container.length) {
-				$container.removeClass("hidden");
-				$container = $container.parent().closest(".sidebar-child-item.nested-container");
+				// Reveal the exact ancestor chain down to the true selected leaf,
+				// for pages nested deeper than one level (e.g. an item under
+				// Settings, under PR) — everything else stays collapsed.
+				let $container = $selected.closest(".sidebar-child-item.nested-container");
+				while ($container.length) {
+					$container.removeClass("hidden");
+					$container = $container.parent().closest(".sidebar-child-item.nested-container");
+				}
+			} else {
+				$root.children(".sidebar-child-item.nested-container").addClass("hidden");
 			}
 		}
 
@@ -890,6 +905,29 @@ saas_theme.sidebar = {
 					const $ancestors = $own_container.parents(".sidebar-item-container");
 					const $root_container = $ancestors.length ? $ancestors.last() : $own_container;
 					const root_name = $root_container.attr("item-name");
+
+					// Clicking a top-level entry that has a submenu while already
+					// on its own page (e.g. "PR" while on /app/pr) toggles that
+					// submenu instead of re-opening the same page. Coming from any
+					// other page still navigates there, opened as before.
+					if (
+						root_name &&
+						!$ancestors.length &&
+						root_name === me._last_manual_root &&
+						me._was_at_root_entry &&
+						$own_container.children(".sidebar-child-item.nested-container").length
+					) {
+						e.preventDefault();
+						e.stopPropagation();
+						if (me._collapsed_roots.has(root_name)) {
+							me._collapsed_roots.delete(root_name);
+						} else {
+							me._collapsed_roots.add(root_name);
+						}
+						me.collapse_sidebar_children();
+						return;
+					}
+
 					if (root_name) me._last_clicked_root_name = root_name;
 					return;
 				}
@@ -946,6 +984,22 @@ saas_theme.sidebar = {
 				.children(".sidebar-child-item")
 				.first();
 			if (!$container.length) return;
+
+			// A top-level entry's chevron (e.g. PR's): collapse_sidebar_children()
+			// force-reveals the active root's children on its next pass, so
+			// record the choice in _collapsed_roots or the chevron snaps back.
+			const $item = $(this).closest(".sidebar-item-container");
+			if ($item.length && !$item.parents(".sidebar-item-container").length) {
+				const root_name = $item.attr("item-name");
+				if (root_name) {
+					if ($container.hasClass("hidden")) {
+						me._collapsed_roots.add(root_name);
+					} else {
+						me._collapsed_roots.delete(root_name);
+					}
+				}
+			}
+
 			const key = me.get_child_container_key($container);
 			if (!key) return;
 			if ($container.hasClass("hidden")) {
