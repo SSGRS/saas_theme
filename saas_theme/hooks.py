@@ -28,7 +28,7 @@ categories = ["Customization", "UI/UX"]
 
 # include js, css files in header of desk.html
 app_include_css = [
-	"/assets/saas_theme/css/saas_theme.css?v=80",
+	"/assets/saas_theme/css/saas_theme.css?v=81",
 	"/assets/saas_theme/css/ssga-tokens.css?v=31",
 ]
 app_include_js = "/assets/saas_theme/js/saas_theme.js?v=100"

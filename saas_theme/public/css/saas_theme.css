@@ -3301,3 +3301,37 @@ body.st-dual-sidebar .onb-panel {
 .comment-box .comment-input-container .frappe-control .ql-editor {
 	background-color: var(--fg-color) !important;
 }
+
+/* ============================================
+   Child table (grid) filter row
+   ============================================ */
+/* Core gives the grid header a fixed 64px (32px labels + 32px filter row).
+   Here the filter inputs come out taller than that, so the filter row
+   spilled over the column labels and the first data row (seen on Web Form
+   > Web Form Fields). Let the header grow to fit its two rows, and keep
+   the filter inputs compact and full column width. */
+.form-grid .grid-heading-row.with-filter {
+	height: auto !important;
+}
+
+.form-grid .grid-heading-row .filter-row .grid-static-col,
+.form-grid .grid-heading-row .filter-row .row-check,
+.form-grid .grid-heading-row .filter-row .row-index {
+	height: 36px !important;
+	display: flex;
+	align-items: center;
+}
+
+.form-grid .grid-heading-row .filter-row .search {
+	padding: 4px 6px !important;
+}
+
+.form-grid .grid-heading-row .filter-row .search input.form-control,
+.form-grid .grid-heading-row .filter-row .search .form-control.input-xs {
+	width: 100%;
+	height: 28px !important;
+	min-height: 28px !important;
+	padding: 2px 8px !important;
+	font-size: var(--text-sm);
+	line-height: 1.2;
+}
